@@ -1,4 +1,5 @@
 
+
 require('dotenv').config();
 
 const express = require('express');
@@ -6,6 +7,7 @@ const cors = require('cors');
 
 const connectDB = require('./database/connectDB');
 const articleRoutes = require('./routes/article.routes');
+const authRoutes = require('./routes/auth.routes');
 
 const requestLogger = require('./middleware/logger');
 const errorHandler = require('./middleware/errorHandler');
@@ -24,6 +26,9 @@ app.get('/', (req, res) => {
         status: 'API is running successfully'
     });
 });
+
+// Authentication routes
+app.use('/auth', authRoutes);
 
 // Article routes
 app.use('/api/articles', articleRoutes);

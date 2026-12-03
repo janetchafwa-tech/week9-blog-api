@@ -1,6 +1,9 @@
+
 const express = require('express');
 
 const router = express.Router();
+
+const requireAuth = require('../middleware/requireAuth');
 
 const {
     createArticle,
@@ -10,6 +13,9 @@ const {
     deleteArticle,
     searchArticles
 } = require('../controllers/article.controller');
+
+// Protect all article routes
+router.use(requireAuth);
 
 // CREATE article
 router.post('/', createArticle);

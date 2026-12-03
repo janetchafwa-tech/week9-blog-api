@@ -1,8 +1,12 @@
+
 const mongoose = require('mongoose');
 const Joi = require('joi');
+
 const Article = require('../models/article.model');
+const User = require('../models/user.model');
 
 // Joi validation schema
+// Author is deliberately excluded because it comes from req.user
 const articleSchema = Joi.object({
     title: Joi.string().min(5).required(),
 
@@ -10,12 +14,16 @@ const articleSchema = Joi.object({
 
     content: Joi.string().min(20).required(),
 
-    author: Joi.string().default('Guest'),
-
     category: Joi.string().default('General'),
 
     tags: Joi.array().items(Joi.string()).default([])
 });
+
+// CHECK ARTICLE OWNERSHIP
+const checkOwnership = (article, user) => {
+    return article.author &&
+        article.author.toString() === user._id.toString();
+};
 
 // CREATE ARTICLE
 const createArticle = async (req, res, next) => {
@@ -32,7 +40,11 @@ const createArticle = async (req, res, next) => {
             });
         }
 
-        const newArticle = new Article(value);
+        // Automatically assign the logged-in user as author
+        const newArticle = new Article({
+            ...value,
+            author: req.user._id
+        });
 
         await newArticle.save();
 
@@ -45,6 +57,7 @@ const createArticle = async (req, res, next) => {
         next(error);
     }
 };
+
 // GET ALL ARTICLES
 const getAllArticles = async (req, res, next) => {
     try {
@@ -59,6 +72,7 @@ const getAllArticles = async (req, res, next) => {
 
         const [articles, totalArticles] = await Promise.all([
             Article.find()
+                .populate('author', 'name email')
                 .sort({ createdAt: -1 })
                 .skip(skip)
                 .limit(limit),
@@ -81,21 +95,21 @@ const getAllArticles = async (req, res, next) => {
         next(error);
     }
 };
+
 // GET ONE ARTICLE BY ID
 const getArticleById = async (req, res, next) => {
     try {
         const { id } = req.params;
 
-        // Check whether the ID is valid
         if (!mongoose.isValidObjectId(id)) {
             return res.status(400).json({
                 message: 'Invalid article ID'
             });
         }
 
-        const article = await Article.findById(id);
+        const article = await Article.findById(id)
+            .populate('author', 'name email');
 
-        // Check whether the article exists
         if (!article) {
             return res.status(404).json({
                 message: 'Article not found'
@@ -111,19 +125,35 @@ const getArticleById = async (req, res, next) => {
         next(error);
     }
 };
+
 // UPDATE ARTICLE BY ID
 const updateArticle = async (req, res, next) => {
     try {
         const { id } = req.params;
 
-        // Validate article ID
         if (!mongoose.isValidObjectId(id)) {
             return res.status(400).json({
                 message: 'Invalid article ID'
             });
         }
 
-        // Validate updated article data
+        // Find the article
+        const article = await Article.findById(id);
+
+        if (!article) {
+            return res.status(404).json({
+                message: 'Article not found'
+            });
+        }
+
+        // Check ownership before updating
+        if (!checkOwnership(article, req.user)) {
+            return res.status(403).json({
+                message: 'Access denied. You can only update your own articles.'
+            });
+        }
+
+        // Validate updated data
         const { error, value } = articleSchema.validate(
             req.body,
             { abortEarly: false, stripUnknown: true }
@@ -136,56 +166,60 @@ const updateArticle = async (req, res, next) => {
             });
         }
 
-        const updatedArticle = await Article.findByIdAndUpdate(
-            id,
-            value,
-            { new: true, runValidators: true }
-        );
+        // Update permitted fields only
+        Object.assign(article, value);
 
-        if (!updatedArticle) {
-            return res.status(404).json({
-                message: 'Article not found'
-            });
-        }
+        await article.save();
 
         return res.status(200).json({
             message: 'Article updated successfully',
-            data: updatedArticle
+            data: article
         });
 
     } catch (error) {
         next(error);
     }
 };
+
 // DELETE ARTICLE BY ID
 const deleteArticle = async (req, res, next) => {
     try {
         const { id } = req.params;
 
-        // Validate article ID
         if (!mongoose.isValidObjectId(id)) {
             return res.status(400).json({
                 message: 'Invalid article ID'
             });
         }
 
-        const deletedArticle = await Article.findByIdAndDelete(id);
+        // Find the article
+        const article = await Article.findById(id);
 
-        if (!deletedArticle) {
+        if (!article) {
             return res.status(404).json({
                 message: 'Article not found'
             });
         }
 
+        // Check ownership before deleting
+        if (!checkOwnership(article, req.user)) {
+            return res.status(403).json({
+                message: 'Access denied. You can only delete your own articles.'
+            });
+        }
+
+        await article.deleteOne();
+
         return res.status(200).json({
             message: 'Article deleted successfully',
-            data: deletedArticle
+            data: article
         });
 
     } catch (error) {
         next(error);
     }
 };
+
 // SEARCH ARTICLES BY KEYWORD
 const searchArticles = async (req, res, next) => {
     try {
@@ -202,16 +236,25 @@ const searchArticles = async (req, res, next) => {
 
         const searchRegex = new RegExp(safeKeyword, 'i');
 
+        // Find users whose names match the search
+        const matchingUsers = await User.find({
+            name: searchRegex
+        }).select('_id');
+
+        const matchingUserIds = matchingUsers.map(user => user._id);
+
         const articles = await Article.find({
             $or: [
                 { title: searchRegex },
                 { subheading: searchRegex },
                 { content: searchRegex },
-                { author: searchRegex },
                 { category: searchRegex },
-                { tags: searchRegex }
+                { tags: searchRegex },
+                { author: { $in: matchingUserIds } }
             ]
-        }).sort({ createdAt: -1 });
+        })
+        .populate('author', 'name email')
+        .sort({ createdAt: -1 });
 
         return res.status(200).json({
             message: 'Articles matching your search retrieved successfully',
@@ -224,6 +267,8 @@ const searchArticles = async (req, res, next) => {
         next(error);
     }
 };
+
+// EXPORT FUNCTIONS
 module.exports = {
     createArticle,
     getAllArticles,
