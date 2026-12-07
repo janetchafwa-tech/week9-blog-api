@@ -12,6 +12,19 @@ The project uses Node.js, Express.js, and MongoDB to provide a structured backen
 Many blogging platforms require a reliable backend system to manage users, authenticate access, and organise articles. This project addresses this need by providing a RESTful API that enables users to securely register, log in, and manage blog articles through authenticated endpoints.
 The system uses JWT-based authentication to protect article management operations and MongoDB to store application data securely and efficiently.
 
+## Project Objectives
+
+The main objectives of this project are to:
+
+- Develop a RESTful API for managing blog articles.
+- Implement secure user registration and login.
+- Protect endpoints using JSON Web Token (JWT) authentication.
+- Validate incoming data to maintain data quality.
+- Store and retrieve blog information using MongoDB.
+- Support article retrieval, searching, updating, and deletion.
+- Deploy the API to a cloud hosting platform.
+
+
 ## Features
 
 - User registration and login.
