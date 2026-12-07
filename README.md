@@ -172,3 +172,25 @@ Example:
 
 `Authorization: Bearer YOUR_JWT_TOKEN`
 
+
+## Authentication API Endpoints
+
+Base URL:
+
+`https://week9-blog-api-xx0n.onrender.com/auth`
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/signup` | Register a new user |
+| POST | `/login` | Log in an existing user |
+
+### User Authentication Process
+
+1. A new user creates an account using the signup endpoint.
+2. The registered user logs in using their email and password.
+3. The API generates a JSON Web Token (JWT) after successful login.
+4. The user includes the JWT in the Authorization header when accessing protected article endpoints.
+
+Example Authorization header:
+
+`Authorization: Bearer YOUR_JWT_TOKEN`
