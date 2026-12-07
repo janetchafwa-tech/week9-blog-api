@@ -3,8 +3,10 @@ const express = require('express');
 
 const router = express.Router();
 
-const { requireAuth } = require('../middleware/requireAuth');
-
+const {
+    requireAuth,
+    authorizeRoles
+} = require('../middleware/requireAuth');
 const {
     createArticle,
     getAllArticles,
@@ -18,7 +20,7 @@ const {
 router.use(requireAuth);
 
 // CREATE article
-router.post('/', createArticle);
+router.post('/', authorizeRoles('author', 'editor', 'admin'), createArticle);
 
 // READ all articles
 router.get('/', getAllArticles);
