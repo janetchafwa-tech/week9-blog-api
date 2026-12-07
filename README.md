@@ -19,35 +19,6 @@ The main objectives of this project are to:
 - Develop a RESTful API for managing blog articles.
 - Implement secure user registration and login.
 - Protect endpoints using JSON Web Token (JWT) authentication.
-
-  
-## System Architecture
-
-The Blog API follows a modular backend architecture built with Node.js and Express.js.
-
-The application is organised into the following components:
-
-### 1. Application Entry Point
-The `index.js` file is the main entry point. It configures Express, registers middleware, connects the database, and mounts the application routes.
-
-### 2. Routes
-- `auth.routes.js`: Handles user registration and login.
-- `article.routes.js`: Handles blog article operations.
-
-### 3. Models
-- `user.models.js`: Defines the user data structure.
-- `article.models.js`: Defines the article data structure.
-
-### 4. Database
-The `connectDB.js` file establishes the connection between the application and MongoDB.
-
-### 5. Middleware
-- `requireAuth.js`: Protects routes using JWT authentication.
-- `logger.js`: Records incoming API requests.
-- `errorHandler.js`: Handles application errors.
-
-These components work together to provide a modular, maintainable, and secure backend API.
-
 - Validate incoming data to maintain data quality.
 - Store and retrieve blog information using MongoDB.
 - Support article retrieval, searching, updating, and deletion.
@@ -145,3 +116,59 @@ The API can be tested using Postman by sending HTTP requests to the deployed API
 ## Author
 
 Backend API Development Project
+
+## System Architecture
+
+The Blog API follows a modular backend architecture built with Node.js and Express.js.
+
+The application is organised into the following components:
+
+### 1. Application Entry Point
+The `index.js` file is the main entry point. It configures Express, registers middleware, connects the database, and mounts the application routes.
+
+### 2. Routes
+- `auth.routes.js`: Handles user registration and login.
+- `article.routes.js`: Handles blog article operations.
+
+### 3. Models
+- `user.models.js`: Defines the user data structure.
+- `article.models.js`: Defines the article data structure.
+
+### 4. Database
+The `connectDB.js` file establishes the connection between the application and MongoDB.
+
+### 5. Middleware
+- `requireAuth.js`: Protects routes using JWT authentication.
+- `logger.js`: Records incoming API requests.
+- `errorHandler.js`: Handles application errors.
+
+These components work together to provide a modular, maintainable, and secure backend API.
+
+
+## Article API Endpoints
+
+All article endpoints require JWT authentication.
+
+Base URL:
+
+`https://week9-blog-api-xx0n.onrender.com/api/articles`
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Retrieve all articles |
+| POST | `/` | Create a new article |
+| GET | `/search` | Search for articles |
+| GET | `/:id` | Retrieve an article by ID |
+| PUT | `/:id` | Update an existing article |
+| DELETE | `/:id` | Delete an article |
+
+### Authentication
+
+Users must first register and log in through the authentication routes.
+
+After successful login, the API returns a JWT token. This token must be included in the Authorization header when accessing protected article endpoints.
+
+Example:
+
+`Authorization: Bearer YOUR_JWT_TOKEN`
+
