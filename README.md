@@ -9,7 +9,8 @@ The project uses Node.js, Express.js, and MongoDB to provide a structured backen
 
 ## Problem Statement
 
-Blog applications need a reliable backend to manage user authentication and article data. This project provides API endpoints for authentication and article management, helping developers understand how to build and deploy a backend application.
+Many blogging platforms require a reliable backend system to manage users, authenticate access, and organise articles. This project addresses this need by providing a RESTful API that enables users to securely register, log in, and manage blog articles through authenticated endpoints.
+The system uses JWT-based authentication to protect article management operations and MongoDB to store application data securely and efficiently.
 
 ## Features
 
