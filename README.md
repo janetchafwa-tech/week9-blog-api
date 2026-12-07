@@ -1,0 +1,104 @@
+
+# Week 9 Blog API
+
+## Project Overview
+
+The Week 9 Blog API is a backend application that provides services for managing blog articles. It allows users to register, log in, and perform article management operations through REST API endpoints.
+
+The project uses Node.js, Express.js, and MongoDB to provide a structured backend service.
+
+## Problem Statement
+
+Blog applications need a reliable backend to manage user authentication and article data. This project provides API endpoints for authentication and article management, helping developers understand how to build and deploy a backend application.
+
+## Features
+
+- User registration and login.
+- JWT-based authentication.
+- Protected article routes.
+- Create, retrieve, update, and delete articles.
+- Input validation using Joi.
+- MongoDB database integration using Mongoose.
+- Article pagination.
+- Environment-based configuration.
+
+## Technologies Used
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- Joi
+- Postman
+- Render
+
+## Project Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/janetchafwa-tech/week9-blog-api.git
+```
+
+### 2. Enter the project folder
+
+```bash
+cd week9-blog-api
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root directory and add:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+PORT=3007
+```
+
+Replace the example values with your own configuration. Never publish your real database connection string or JWT secret.
+
+### 5. Start the application
+
+```bash
+npm start
+```
+
+## API Deployment
+
+The API is deployed on Render:
+
+https://week9-blog-api-xx0n.onrender.com/
+
+## Main API Routes
+
+| Route | Description |
+|---|---|
+| `/` | Welcome message |
+| `/auth` | Authentication routes |
+| `/api/articles` | Article management routes |
+
+Article routes require authentication.
+
+## Testing
+
+The API can be tested using Postman by sending HTTP requests to the deployed API URL.
+
+## Future Improvements
+
+- Role-based access control.
+- Automated testing.
+- API documentation using Swagger.
+- Rate limiting and additional security features.
+- Improved article search and filtering.
+
+## Author
+
+Backend API Development Project
