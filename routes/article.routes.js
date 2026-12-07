@@ -32,9 +32,8 @@ router.get('/search', searchArticles);
 router.get('/:id', getArticleById);
 
 // UPDATE article
-router.put('/:id', updateArticle);
+router.put('/:id', authorizeRoles('author', 'editor', 'admin'), updateArticle);
 
 // DELETE article
-router.delete('/:id', deleteArticle);
-
+router.delete('/:id', authorizeRoles('author', 'editor', 'admin'), deleteArticle);
 module.exports = router;
