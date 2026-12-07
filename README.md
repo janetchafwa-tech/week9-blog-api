@@ -194,3 +194,22 @@ Base URL:
 Example Authorization header:
 
 `Authorization: Bearer YOUR_JWT_TOKEN`
+
+
+## API Testing with Postman
+
+The Blog API can be tested using Postman.
+
+The following testing sequence is recommended:
+
+1. Register a new user using `POST /auth/signup`.
+2. Log in using `POST /auth/login`.
+3. Copy the JWT token returned after successful login.
+4. Add the token to the Authorization header as a Bearer Token.
+5. Create an article using `POST /api/articles`.
+6. Retrieve articles using `GET /api/articles`.
+7. Update an existing article using `PUT /api/articles/:id`.
+8. Delete an article using `DELETE /api/articles/:id`.
+
+Protected endpoints should reject requests that do not contain a valid authentication token.
+
