@@ -213,3 +213,47 @@ The following testing sequence is recommended:
 
 Protected endpoints should reject requests that do not contain a valid authentication token.
 
+## Role-Based Access Control (RBAC)
+
+The API implements role-based access control to manage user permissions and protect article operations.
+
+The system supports three user roles:
+
+### 1. Author
+- Create articles.
+- View and search articles.
+- Update their own articles.
+- Delete their own articles.
+- Cannot modify or delete articles belonging to other authors.
+
+### 2. Editor
+- Create articles.
+- View and search articles.
+- Update articles belonging to any author.
+- Delete articles belonging to any author.
+
+### 3. Admin
+- Create articles.
+- View and search articles.
+- Update articles belonging to any author.
+- Delete articles belonging to any author.
+
+### Security Implementation
+
+- JWT authentication verifies user identity.
+- User roles are retrieved from the database.
+- Middleware checks permissions before allowing protected operations.
+- Article ownership checks prevent unauthorized modifications and deletions.
+- Public registration automatically assigns the Author role to new users.
+
+### RBAC Testing Results
+
+| Test | Expected Result | Result |
+|---|---|---|
+| Author updates own article | 200 OK | Passed |
+| Author deletes own article | 200 OK | Passed |
+| Author updates another author's article | 403 Forbidden | Passed |
+| Author deletes another author's article | 403 Forbidden | Passed |
+| Editor updates another author's article | 200 OK | Passed |
+| Admin updates another author's article | 200 OK | Passed |
+
