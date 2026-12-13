@@ -119,6 +119,8 @@ Backend API Development Project
 
 ## System Architecture
 
+![Blog API Architecture](blog-api-architecture.png)
+
 The Blog API follows a modular backend architecture built with Node.js and Express.js.
 
 The application is organised into the following components:
