@@ -257,3 +257,39 @@ The system supports three user roles:
 | Editor updates another author's article | 200 OK | Passed |
 | Admin updates another author's article | 200 OK | Passed |
 
+
+## Postman API Testing
+
+The Blog API was tested using Postman to verify endpoint functionality, authentication, authorization, input validation, and article ownership restrictions.
+
+### Testing Procedures
+
+1. Register a user using the `/auth/signup` endpoint.
+2. Log in using `/auth/login` to obtain a JWT authentication token.
+3. Include the JWT token as a Bearer Token when accessing protected article endpoints.
+4. Test article creation using `POST /api/articles`.
+5. Retrieve articles using `GET /api/articles`.
+6. Test article updates using `PUT /api/articles/:id`.
+7. Test article deletion using `DELETE /api/articles/:id`.
+8. Verify that users cannot update or delete articles belonging to other authors.
+
+### Security Test Results
+
+| HTTP Status | Meaning | Testing Outcome |
+|---|---|---|
+| 200 OK | Successful request | Passed |
+| 201 Created | Resource successfully created | Passed |
+| 403 Forbidden | Unauthorized role or ownership access | Passed |
+| 404 Not Found | Requested article does not exist | Verified |
+
+### Authentication
+
+Protected article endpoints require a valid JWT token supplied through the Authorization header using the Bearer Token scheme.
+
+### Testing Environment
+
+- API testing tool: Postman
+- Backend deployment: Render
+- Database: MongoDB Atlas
+- Authentication: JSON Web Tokens (JWT)
+
