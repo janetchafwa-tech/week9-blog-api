@@ -293,3 +293,73 @@ Protected article endpoints require a valid JWT token supplied through the Autho
 - Database: MongoDB Atlas
 - Authentication: JSON Web Tokens (JWT)
 
+
+## Installation and Setup
+
+Follow these steps to install and run the Blog API locally.
+
+### Prerequisites
+
+Before installing the project, ensure you have:
+
+- Node.js and npm installed.
+- Git installed.
+- A MongoDB Atlas account or a local MongoDB database.
+- Postman for API testing.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/janetchafwa-tech/week9-blog-api.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd week9-blog-api
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory and configure the following variables:
+
+```env
+PORT=3007
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+```
+
+Replace the placeholder values with your actual MongoDB connection string and a secure JWT secret.
+
+**Important:** Never commit your `.env` file or expose your database credentials and JWT secret publicly.
+
+### 5. Start the Application
+
+For normal execution:
+
+```bash
+npm start
+```
+
+For development with automatic server restarts:
+
+```bash
+npm run dev
+```
+
+### 6. Access the API
+
+Once the server starts successfully, access the API using:
+
+```text
+http://localhost:3007
+```
+
+The API can then be tested using Postman.
+
