@@ -155,6 +155,7 @@ Base URL:
 
 `https://week9-blog-api-xx0n.onrender.com/api/articles`
 
+
 | HTTP Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Retrieve all articles |
@@ -162,7 +163,9 @@ Base URL:
 | GET | `/search` | Search for articles |
 | GET | `/:id` | Retrieve an article by ID |
 | PUT | `/:id` | Update an existing article |
+| PATCH | `/:id` | Partially update an article |
 | DELETE | `/:id` | Delete an article |
+
 
 ### Authentication
 
