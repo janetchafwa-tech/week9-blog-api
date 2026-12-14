@@ -372,7 +372,7 @@ The API can then be tested using Postman.
 ## API Testing Screenshots
 ### 1. User Login
 
-![User Login](screenshots/User%20login.png)
+![User Login](screenshots/User%20login.PNG)
 ### 2. Article Creation
 
 ![Article Creation](screenshots/created%20article.png)
