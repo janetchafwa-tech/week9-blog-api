@@ -382,16 +382,14 @@ The API can then be tested using Postman.
 ### 4. Article Update (PUT)
 
 ![Article Update](screenshots/update%20article.png)
-### 5. Unauthorized Article Deletion
 
-![Unauthorized Article Deletion](screenshots/Delete%20other%20user%20article.png)
-### 6. PATCH Request – Partial Article Update
+### 5. PATCH Request – Partial Article Update
 
 ![PATCH Test](screenshots/patch%20test.png)
-### 7. Verification of Partial Article Update
+### 6. Verification of Partial Article Update
 
 ![Partial Article Update Verification](screenshots/partial%20article%20update%20check.png)
-### 8. Unauthorized PATCH Attempt
+### 7. Unauthorized PATCH Attempt
 
 ![Unauthorized PATCH Attempt](screenshots/patch%20attempt%20by%20author%201%20for%20author%202%20article.png)
 
