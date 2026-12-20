@@ -399,3 +399,57 @@ This test verifies that an author cannot delete an article belonging to another 
 
 ![Delete Other User's Article](screenshots/Delete%20other%20users%20article%20.png)
 
+## Frontend – InkWell
+
+InkWell is a responsive blog application frontend developed using Vanilla HTML, CSS, and JavaScript with Vite. It provides users with an interactive interface for accessing and managing blog articles through the Blog API.
+
+### Technologies Used
+- HTML5
+- CSS3
+- Vanilla JavaScript (ES6+)
+- Vite
+- REST API integration
+- JWT authentication
+
+### Frontend Features
+- User registration and login.
+- Secure authentication using JWT tokens.
+- Browse and explore published articles.
+- View individual articles.
+- Create and publish articles.
+- Edit and update existing articles.
+- Delete articles.
+- Search for articles.
+- View personal articles through the My Articles dashboard.
+- Pagination for browsing articles.
+- Responsive and user-friendly interface.
+
+### Running the Frontend Locally
+
+1. Navigate to the client directory:
+
+   ```bash
+   cd client
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the Vite development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the local URL displayed in the terminal, usually:
+
+   ```text
+   http://localhost:5173/
+   ```
+
+### Frontend Application
+
+The frontend communicates with the deployed Blog API to perform authentication and article management operations.
