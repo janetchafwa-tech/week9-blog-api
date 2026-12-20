@@ -397,6 +397,5 @@ The API can then be tested using Postman.
 
 This test verifies that an author cannot delete an article belonging to another author, demonstrating that ownership-based access control is working correctly.
 
-![Delete Other User's Article](screenshots/Delete%20other%20users%20article.%20PNG)
-
+![Delete Other User's Article](screenshots/Delete%20other%20users%20article%20.png)
 
