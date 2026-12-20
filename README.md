@@ -458,10 +458,10 @@ The frontend communicates with the deployed Blog API to perform authentication a
 
 The following screenshots demonstrate the InkWell frontend interface.
 
-**Homepage – View 1**
+**Homepage – InkWell Homepage.png.png**
 
 
 
-**Homepage – View 2**
+**Homepage – InkWell Homepage 2.png.png**
 
 
