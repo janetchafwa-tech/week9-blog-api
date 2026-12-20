@@ -393,10 +393,10 @@ The API can then be tested using Postman.
 
 ![Unauthorized PATCH Attempt](screenshots/patch%20attempt%20by%20author%201%20for%20author%202%20article.png)
 
-### 8. Unauthorized Article Deletion Attempt
+### 8. Delete Other User's Article
 
-This test verifies that an author cannot delete an article belonging to another author.
+This test verifies that an author cannot delete an article belonging to another author, demonstrating that ownership-based access control is working correctly.
 
-![Unauthorized Article Deletion](screenshots/Delete other users article.png)
+![Delete Other User's Article](screenshots/Delete%20other%20users%20article.%20PNG)
 
 
