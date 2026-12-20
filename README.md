@@ -393,4 +393,10 @@ The API can then be tested using Postman.
 
 ![Unauthorized PATCH Attempt](screenshots/patch%20attempt%20by%20author%201%20for%20author%202%20article.png)
 
+### 8. Unauthorized Article Deletion Attempt
+
+This test verifies that an author cannot delete an article belonging to another author.
+
+![Unauthorized Article Deletion](screenshots/Delete other users article.png)
+
 
