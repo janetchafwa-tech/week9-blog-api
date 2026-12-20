@@ -453,3 +453,15 @@ InkWell is a responsive blog application frontend developed using Vanilla HTML, 
 ### Frontend Application
 
 The frontend communicates with the deployed Blog API to perform authentication and article management operations.
+
+### InkWell Homepage Screenshots
+
+The following screenshots demonstrate the InkWell frontend interface.
+
+**Homepage – View 1**
+
+
+
+**Homepage – View 2**
+
+
