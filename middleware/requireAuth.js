@@ -1,30 +1,25 @@
 
+
 const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
 
 const requireAuth = async (req, res, next) => {
   try {
-    // Get authorization header
     const authHeader = req.headers.authorization;
-    
-    
-    // Check if token exists
+
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return res.status(401).json({
         message: 'Access denied. No token provided.'
       });
     }
 
-    // Extract token
     const token = authHeader.split(' ')[1];
 
-    // Verify token
     const decoded = jwt.verify(
       token,
       process.env.JWT_SECRET
     );
 
-    // Find the user in the database
     const user = await User.findById(decoded.userId);
 
     if (!user) {
@@ -33,10 +28,8 @@ const requireAuth = async (req, res, next) => {
       });
     }
 
-    // Attach authenticated user to request
     req.user = user;
 
-    // Continue to the next middleware or controller
     next();
 
   } catch (error) {
@@ -46,4 +39,27 @@ const requireAuth = async (req, res, next) => {
   }
 };
 
-module.exports = requireAuth;
+// Check whether the authenticated user has an allowed role
+const authorizeRoles = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({
+        message: 'Authentication required.'
+      });
+    }
+
+    if (!roles.includes(req.user.role || 'author')) {
+      return res.status(403).json({
+        message: 'Access denied. You do not have permission.'
+      });
+    }
+
+    next();
+  };
+};
+
+module.exports = {
+  requireAuth,
+  authorizeRoles
+};
+

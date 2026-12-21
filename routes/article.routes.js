@@ -4,7 +4,10 @@ const express = require('express');
 
 const router = express.Router();
 
-const requireAuth = require('../middleware/requireAuth');
+const {
+    requireAuth,
+    authorizeRoles
+} = require('../middleware/requireAuth');
 
 const {
     createArticle,
@@ -20,7 +23,7 @@ const {
 router.use(requireAuth);
 
 // CREATE article
-router.post('/', createArticle);
+router.post('/', authorizeRoles('author', 'editor', 'admin'), createArticle);
 
 // READ all articles
 router.get('/', getAllArticles);
@@ -32,12 +35,12 @@ router.get('/search', searchArticles);
 router.get('/:id', getArticleById);
 
 // FULL UPDATE article
-router.put('/:id', updateArticle);
+router.put('/:id', authorizeRoles('author', 'editor', 'admin'), updateArticle);
 
 // PARTIAL UPDATE article
 router.patch('/:id', patchArticle);
 
 // DELETE article
-router.delete('/:id', deleteArticle);
+router.delete('/:id', authorizeRoles('author', 'editor', 'admin'), deleteArticle);
 
 module.exports = router;

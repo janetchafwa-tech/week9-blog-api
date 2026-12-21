@@ -35,10 +35,13 @@ const patchArticleSchema = Joi.object({
 
 // CHECK ARTICLE OWNERSHIP
 const checkOwnership = (article, user) => {
+    if (['editor', 'admin'].includes(user.role)) {
+        return true;
+    }
+
     return article.author &&
         article.author.toString() === user._id.toString();
 };
-
 // CREATE ARTICLE
 const createArticle = async (req, res, next) => {
     try {

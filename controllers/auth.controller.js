@@ -31,12 +31,12 @@ const signup = async (req, res) => {
     // Hash the password using bcrypt
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create the user
     const user = await User.create({
-      name: name.trim(),
-      email: normalizedEmail,
-      password: hashedPassword
-    });
+  name: name.trim(),
+  email: normalizedEmail,
+  password: hashedPassword,
+  role: 'author'
+});
 
     // Return response without password
     return res.status(201).json({
@@ -103,23 +103,25 @@ const login = async (req, res) => {
 
     // Generate JWT token
     const token = jwt.sign(
-      {
-        userId: user._id.toString(),
-        name: user.name
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
-    );
+  {
+    userId: user._id.toString(),
+    name: user.name,
+    role: user.role || 'author'
+  },
+  process.env.JWT_SECRET,
+  { expiresIn: '7d' }
+);
 
     // Return user details without password
     return res.status(200).json({
       message: 'Login successful',
       token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email
-      }
+     user: {
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role || 'author'
+} 
     });
 
   } catch (error) {
