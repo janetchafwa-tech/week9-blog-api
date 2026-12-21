@@ -1,11 +1,12 @@
 
+
 const mongoose = require('mongoose');
 const Joi = require('joi');
 
 const Article = require('../models/article.model');
 const User = require('../models/user.model');
 
-// Joi validation schema
+// Joi validation schema for creating and fully updating articles
 // Author is deliberately excluded because it comes from req.user
 const articleSchema = Joi.object({
     title: Joi.string().min(5).required(),
@@ -18,6 +19,19 @@ const articleSchema = Joi.object({
 
     tags: Joi.array().items(Joi.string()).default([])
 });
+
+// Joi validation schema for partial updates (PATCH)
+const patchArticleSchema = Joi.object({
+    title: Joi.string().min(5),
+
+    subheading: Joi.string().allow(''),
+
+    content: Joi.string().min(20),
+
+    category: Joi.string(),
+
+    tags: Joi.array().items(Joi.string())
+}).min(1);
 
 // CHECK ARTICLE OWNERSHIP
 const checkOwnership = (article, user) => {
@@ -40,7 +54,6 @@ const createArticle = async (req, res, next) => {
             });
         }
 
-        // Automatically assign the logged-in user as author
         const newArticle = new Article({
             ...value,
             author: req.user._id
@@ -126,7 +139,7 @@ const getArticleById = async (req, res, next) => {
     }
 };
 
-// UPDATE ARTICLE BY ID
+// UPDATE ARTICLE BY ID (PUT - FULL UPDATE)
 const updateArticle = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -137,7 +150,6 @@ const updateArticle = async (req, res, next) => {
             });
         }
 
-        // Find the article
         const article = await Article.findById(id);
 
         if (!article) {
@@ -146,14 +158,12 @@ const updateArticle = async (req, res, next) => {
             });
         }
 
-        // Check ownership before updating
         if (!checkOwnership(article, req.user)) {
             return res.status(403).json({
                 message: 'Access denied. You can only update your own articles.'
             });
         }
 
-        // Validate updated data
         const { error, value } = articleSchema.validate(
             req.body,
             { abortEarly: false, stripUnknown: true }
@@ -166,13 +176,64 @@ const updateArticle = async (req, res, next) => {
             });
         }
 
-        // Update permitted fields only
         Object.assign(article, value);
 
         await article.save();
 
         return res.status(200).json({
             message: 'Article updated successfully',
+            data: article
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+// PARTIALLY UPDATE ARTICLE BY ID (PATCH)
+const patchArticle = async (req, res, next) => {
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({
+                message: 'Invalid article ID'
+            });
+        }
+
+        const article = await Article.findById(id);
+
+        if (!article) {
+            return res.status(404).json({
+                message: 'Article not found'
+            });
+        }
+
+        if (!checkOwnership(article, req.user)) {
+            return res.status(403).json({
+                message: 'Access denied. You can only update your own articles.'
+            });
+        }
+
+        const { error, value } = patchArticleSchema.validate(
+            req.body,
+            { abortEarly: false, stripUnknown: true }
+        );
+
+        if (error) {
+            return res.status(400).json({
+                message: 'Validation failed',
+                errors: error.details.map(err => err.message)
+            });
+        }
+
+        // Update only the fields provided in the request
+        Object.assign(article, value);
+
+        await article.save();
+
+        return res.status(200).json({
+            message: 'Article partially updated successfully',
             data: article
         });
 
@@ -192,7 +253,6 @@ const deleteArticle = async (req, res, next) => {
             });
         }
 
-        // Find the article
         const article = await Article.findById(id);
 
         if (!article) {
@@ -201,7 +261,6 @@ const deleteArticle = async (req, res, next) => {
             });
         }
 
-        // Check ownership before deleting
         if (!checkOwnership(article, req.user)) {
             return res.status(403).json({
                 message: 'Access denied. You can only delete your own articles.'
@@ -236,7 +295,6 @@ const searchArticles = async (req, res, next) => {
 
         const searchRegex = new RegExp(safeKeyword, 'i');
 
-        // Find users whose names match the search
         const matchingUsers = await User.find({
             name: searchRegex
         }).select('_id');
@@ -274,6 +332,7 @@ module.exports = {
     getAllArticles,
     getArticleById,
     updateArticle,
+    patchArticle,
     deleteArticle,
     searchArticles
 };
