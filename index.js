@@ -1,50 +1,25 @@
 
 
 require('dotenv').config();
+const checkEnv = require('./src/config/checkEnv');
+checkEnv();
+const app = require('./src/app');
+const connectDB = require('./src/config/connectDB');
 
-const express = require('express');
-const cors = require('cors');
-
-const connectDB = require('./database/connectDB');
-const articleRoutes = require('./routes/article.routes');
-const authRoutes = require('./routes/auth.routes');
-
-const requestLogger = require('./middleware/logger');
-const errorHandler = require('./middleware/errorHandler');
-
-const app = express();
-
-// Middleware
-app.use(express.json());
-app.use(cors());
-app.use(requestLogger);
-
-// Welcome route
-app.get('/', (req, res) => {
-    res.status(200).json({
-        message: 'Welcome to the Blog API!',
-        status: 'API is running successfully'
-    });
-});
-
-// Authentication routes
-app.use('/auth', authRoutes);
-
-// Article routes
-app.use('/api/articles', articleRoutes);
-
-// Global error handler
-app.use(errorHandler);
-
-// Start server after database connection
 const PORT = process.env.PORT || 3007;
 
 const startServer = async () => {
-    await connectDB();
+    try {
+        await connectDB();
 
-    app.listen(PORT, () => {
-        console.log(`Server is listening on port ${PORT}`);
-    });
+        app.listen(PORT, () => {
+            console.log(`Server is listening on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error('Failed to start server:', error.message);
+        process.exit(1);
+    }
 };
 
 startServer();

@@ -1,6 +1,6 @@
 
 
-const jwt = require('jsonwebtoken');
+const { verifyToken } = require('../utils/jwt');
 const User = require('../models/user.model');
 
 const requireAuth = async (req, res, next) => {
@@ -15,10 +15,7 @@ const requireAuth = async (req, res, next) => {
 
     const token = authHeader.split(' ')[1];
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
+    const decoded = verifyToken(token);
 
     const user = await User.findById(decoded.userId);
 

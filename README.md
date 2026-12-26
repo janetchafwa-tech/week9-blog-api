@@ -3,305 +3,149 @@
 
 ## Project Overview
 
-The Week 9 Blog API is a backend application that provides services for managing blog articles. It allows users to register, log in, and perform article management operations through REST API endpoints.
+The Week 9 Blog API is a RESTful backend application for user authentication and blog article management. Users can register and log in, while authenticated users can create, retrieve, search, update and delete articles.
 
-The project uses Node.js, Express.js, and MongoDB to provide a structured backend service.
-
-## Problem Statement
-
-Many blogging platforms require a reliable backend system to manage users, authenticate access, and organise articles. This project addresses this need by providing a RESTful API that enables users to securely register, log in, and manage blog articles through authenticated endpoints.
-The system uses JWT-based authentication to protect article management operations and MongoDB to store application data securely and efficiently.
+The backend is built with Node.js, Express.js and MongoDB. It uses JSON Web Tokens (JWT) for authentication, Mongoose for database operations and Joi for request validation. The repository also includes **InkWell**, a separate frontend built with Vanilla JavaScript and Vite.
 
 ## Project Objectives
 
-The main objectives of this project are to:
-
 - Develop a RESTful API for managing blog articles.
-- Implement secure user registration and login.
-- Protect endpoints using JSON Web Token (JWT) authentication.
-- Validate incoming data to maintain data quality.
-- Store and retrieve blog information using MongoDB.
-- Support article retrieval, searching, updating, and deletion.
-- Deploy the API to a cloud hosting platform.
-
+- Implement user registration and login.
+- Protect article endpoints using JWT authentication.
+- Validate incoming article data.
+- Store and retrieve users and articles using MongoDB.
+- Apply a modular MVC-style project structure.
+- Manage application configuration securely through environment variables.
+- Deploy the API to Render.
 
 ## Features
 
 - User registration and login.
-- JWT-based authentication.
-- Protected article routes.
-- Create, retrieve, update, and delete articles.
+- JWT-based authentication and protected article routes.
+- Role-based access control for authors, editors and administrators.
+- Article creation, retrieval, search, full updates and partial updates.
+- Article ownership checks.
 - Input validation using Joi.
-- MongoDB database integration using Mongoose.
+- MongoDB integration using Mongoose.
 - Article pagination.
-- Environment-based configuration.
+- Environment-variable validation before server startup.
+- Reusable JWT generation and verification utilities.
+- InkWell frontend for interacting with the API.
 
 ## Technologies Used
 
 - Node.js
 - Express.js
-- MongoDB
+- MongoDB Atlas
 - Mongoose
 - JSON Web Tokens (JWT)
+- Bcrypt
 - Joi
+- Vanilla JavaScript, HTML and CSS
+- Vite
 - Postman
 - Render
 
-## Project Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/janetchafwa-tech/week9-blog-api.git
-```
-
-### 2. Enter the project folder
-
-```bash
-cd week9-blog-api
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Configure environment variables
-
-Create a `.env` file in the project root directory and add:
-
-```env
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-PORT=3007
-```
-
-Replace the example values with your own configuration. Never publish your real database connection string or JWT secret.
-
-### 5. Start the application
-
-```bash
-npm start
-```
-
-## API Deployment
-
-The API is deployed on Render:
-
-https://week9-blog-api-xx0n.onrender.com/
-
-## Main API Routes
-
-| Route | Description |
-|---|---|
-| `/` | Welcome message |
-| `/auth` | Authentication routes |
-| `/api/articles` | Article management routes |
-
-Article routes require authentication.
-
-## Testing
-
-The API can be tested using Postman by sending HTTP requests to the deployed API URL.
-
-## Future Improvements
-
-- Role-based access control.
-- Automated testing.
-- API documentation using Swagger.
-- Rate limiting and additional security features.
-- Improved article search and filtering.
-
-## Author
-
-Backend API Development Project
-
 ## System Architecture
 
-![Blog API Architecture](blog-api-architecture.png)
+The backend uses a modular MVC-style architecture. Responsibilities are separated so that routes, controllers, models, middleware and configuration are maintained in their own modules.
 
-The Blog API follows a modular backend architecture built with Node.js and Express.js.
+### Project Structure
 
-The application is organised into the following components:
+```text
+week9-blog-api/
+│
+├── client/                         # InkWell frontend
+│   └── src/
+│
+├── src/                            # Backend source code
+│   ├── config/
+│   │   ├── checkEnv.js             # Validates required environment variables
+│   │   └── connectDB.js             # Connects to MongoDB
+│   │
+│   ├── controllers/
+│   │   ├── article.controller.js   # Article request/business logic
+│   │   └── auth.controller.js      # Signup and login logic
+│   │
+│   ├── middleware/
+│   │   ├── errorHandler.js         # Global error handling
+│   │   ├── logger.js               # Request logging
+│   │   └── requireAuth.js          # JWT authentication and role checks
+│   │
+│   ├── models/
+│   │   ├── article.model.js        # Article schema
+│   │   └── user.model.js           # User schema
+│   │
+│   ├── routes/
+│   │   ├── article.routes.js       # Article endpoints
+│   │   └── auth.routes.js          # Authentication endpoints
+│   │
+│   ├── utils/
+│   │   └── jwt.js                  # Reusable JWT functions
+│   │
+│   └── app.js                      # Express app configuration
+│
+├── .env.example                    # Example environment variables
+├── .gitignore                      # Excludes private/local files
+├── index.js                        # Server entry point
+├── package.json
+└── README.md
+```
 
-### 1. Application Entry Point
-The `index.js` file is the main entry point. It configures Express, registers middleware, connects the database, and mounts the application routes.
+> The actual `.env` file is created locally and is not committed to GitHub. An optional `services/` folder can be added when the application needs separate service-layer modules; Git does not display empty folders.
 
-### 2. Routes
-- `auth.routes.js`: Handles user registration and login.
-- `article.routes.js`: Handles blog article operations.
+### Main Components
 
-### 3. Models
-- `user.models.js`: Defines the user data structure.
-- `article.models.js`: Defines the article data structure.
+**1. Configuration (`src/config`)**
 
-### 4. Database
-The `connectDB.js` file establishes the connection between the application and MongoDB.
+- `checkEnv.js` checks that the required environment variables are available before the application starts.
+- `connectDB.js` establishes the MongoDB connection.
 
-### 5. Middleware
-- `requireAuth.js`: Protects routes using JWT authentication.
-- `logger.js`: Records incoming API requests.
-- `errorHandler.js`: Handles application errors.
+**2. Controllers (`src/controllers`)**
 
-These components work together to provide a modular, maintainable, and secure backend API.
+Controllers handle request processing and application logic for authentication and article operations.
 
+**3. Models (`src/models`)**
 
-## Article API Endpoints
+Mongoose models define the data structures used for users and articles.
 
-All article endpoints require JWT authentication.
+**4. Routes (`src/routes`)**
 
-Base URL:
+Route files map API URLs and HTTP methods to their controller functions. Authentication routes handle signup and login; article routes handle article operations.
 
-`https://week9-blog-api-xx0n.onrender.com/api/articles`
+**5. Middleware (`src/middleware`)**
 
+Middleware handles JWT authentication, role-based authorization, request logging and centralised error handling.
 
-| HTTP Method | Endpoint | Description |
+**6. Utilities (`src/utils`)**
+
+`jwt.js` contains reusable functions for generating and verifying JWTs. This keeps token-related code separate from the authentication controller and middleware.
+
+**7. Express application (`src/app.js`)**
+
+`app.js` configures Express, registers middleware and mounts the application routes. It exports the configured application without starting the server.
+
+**8. Server entry point (`index.js`)**
+
+The root `index.js` loads environment variables, runs the environment check, connects to MongoDB and starts the HTTP server after the database connection succeeds.
+
+## Environment Configuration and Security
+
+Application configuration is stored in environment variables rather than being hard-coded into source files.
+
+The application uses these variables:
+
+| Variable | Purpose | Required |
 |---|---|---|
-| GET | `/` | Retrieve all articles |
-| POST | `/` | Create a new article |
-| GET | `/search` | Search for articles |
-| GET | `/:id` | Retrieve an article by ID |
-| PUT | `/:id` | Update an existing article |
-| PATCH | `/:id` | Partially update an article |
-| DELETE | `/:id` | Delete an article |
+| `MONGODB_URI` | MongoDB connection string | Yes |
+| `JWT_SECRET` | Secret used to sign and verify JWTs | Yes |
+| `PORT` | Port used by the server; defaults to `3007` if omitted | No |
 
+Create a local `.env` file in the project root and provide your own values. The `.env.example` file documents the variable names and uses placeholders only. Never commit the real `.env` file or publish database credentials and JWT secrets.
 
-### Authentication
-
-Users must first register and log in through the authentication routes.
-
-After successful login, the API returns a JWT token. This token must be included in the Authorization header when accessing protected article endpoints.
-
-Example:
-
-`Authorization: Bearer YOUR_JWT_TOKEN`
-
-
-## Authentication API Endpoints
-
-Base URL:
-
-`https://week9-blog-api-xx0n.onrender.com/auth`
-
-| HTTP Method | Endpoint | Description |
-|---|---|---|
-| POST | `/signup` | Register a new user |
-| POST | `/login` | Log in an existing user |
-
-### User Authentication Process
-
-1. A new user creates an account using the signup endpoint.
-2. The registered user logs in using their email and password.
-3. The API generates a JSON Web Token (JWT) after successful login.
-4. The user includes the JWT in the Authorization header when accessing protected article endpoints.
-
-Example Authorization header:
-
-`Authorization: Bearer YOUR_JWT_TOKEN`
-
-
-## API Testing with Postman
-
-The Blog API can be tested using Postman.
-
-The following testing sequence is recommended:
-
-1. Register a new user using `POST /auth/signup`.
-2. Log in using `POST /auth/login`.
-3. Copy the JWT token returned after successful login.
-4. Add the token to the Authorization header as a Bearer Token.
-5. Create an article using `POST /api/articles`.
-6. Retrieve articles using `GET /api/articles`.
-7. Update an existing article using `PUT /api/articles/:id`.
-8. Delete an article using `DELETE /api/articles/:id`.
-
-Protected endpoints should reject requests that do not contain a valid authentication token.
-
-## Role-Based Access Control (RBAC)
-
-The API implements role-based access control to manage user permissions and protect article operations.
-
-The system supports three user roles:
-
-### 1. Author
-- Create articles.
-- View and search articles.
-- Update their own articles.
-- Delete their own articles.
-- Cannot modify or delete articles belonging to other authors.
-
-### 2. Editor
-- Create articles.
-- View and search articles.
-- Update articles belonging to any author.
-- Delete articles belonging to any author.
-
-### 3. Admin
-- Create articles.
-- View and search articles.
-- Update articles belonging to any author.
-- Delete articles belonging to any author.
-
-### Security Implementation
-
-- JWT authentication verifies user identity.
-- User roles are retrieved from the database.
-- Middleware checks permissions before allowing protected operations.
-- Article ownership checks prevent unauthorized modifications and deletions.
-- Public registration automatically assigns the Author role to new users.
-
-### RBAC Testing Results
-
-| Test | Expected Result | Result |
-|---|---|---|
-| Author updates own article | 200 OK | Passed |
-| Author deletes own article | 200 OK | Passed |
-| Author updates another author's article | 403 Forbidden | Passed |
-| Author deletes another author's article | 403 Forbidden | Passed |
-| Editor updates another author's article | 200 OK | Passed |
-| Admin updates another author's article | 200 OK | Passed |
-
-
-## Postman API Testing
-
-The Blog API was tested using Postman to verify endpoint functionality, authentication, authorization, input validation, and article ownership restrictions.
-
-### Testing Procedures
-
-1. Register a user using the `/auth/signup` endpoint.
-2. Log in using `/auth/login` to obtain a JWT authentication token.
-3. Include the JWT token as a Bearer Token when accessing protected article endpoints.
-4. Test article creation using `POST /api/articles`.
-5. Retrieve articles using `GET /api/articles`.
-6. Test article updates using `PUT /api/articles/:id`.
-7. Test article deletion using `DELETE /api/articles/:id`.
-8. Verify that users cannot update or delete articles belonging to other authors.
-
-### Security Test Results
-
-| HTTP Status | Meaning | Testing Outcome |
-|---|---|---|
-| 200 OK | Successful request | Passed |
-| 201 Created | Resource successfully created | Passed |
-| 403 Forbidden | Unauthorized role or ownership access | Passed |
-| 404 Not Found | Requested article does not exist | Verified |
-
-### Authentication
-
-Protected article endpoints require a valid JWT token supplied through the Authorization header using the Bearer Token scheme.
-
-### Testing Environment
-
-- API testing tool: Postman
-- Backend deployment: Render
-- Database: MongoDB Atlas
-- Authentication: JSON Web Tokens (JWT)
-
+The `checkEnv.js` configuration module checks for `MONGODB_URI` and `JWT_SECRET` before startup. If either required value is missing, the application displays an error and exits rather than starting with incomplete configuration.
 
 ## Installation and Setup
-
-Follow these steps to install and run the Blog API locally.
 
 ### Prerequisites
 
@@ -310,7 +154,7 @@ Before installing the project, ensure you have:
 - Node.js and npm installed.
 - Git installed.
 - A MongoDB Atlas account or a local MongoDB database.
-- Postman for API testing.
+- Postman (recommended) for API testing.
 
 ### 1. Clone the Repository
 
@@ -324,7 +168,9 @@ git clone https://github.com/janetchafwa-tech/week9-blog-api.git
 cd week9-blog-api
 ```
 
-### 3. Install Dependencies
+### 3. Install Backend Dependencies
+
+Run this command from the root `week9-blog-api` directory:
 
 ```bash
 npm install
@@ -332,19 +178,23 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project root directory and configure the following variables:
+Create a `.env` file in the project root. Use `.env.example` as a guide and replace the placeholders with your own values:
 
 ```env
 PORT=3007
 MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_jwt_secret
+JWT_SECRET=your_secure_random_secret
 ```
 
-Replace the placeholder values with your actual MongoDB connection string and a secure JWT secret.
+`MONGODB_URI` and `JWT_SECRET` are required. `PORT` is optional because the application uses port `3007` when no port is supplied. Keep the `.env` file private and do not commit it to GitHub.
 
-**Important:** Never commit your `.env` file or expose your database credentials and JWT secret publicly.
+### 5. Start the Backend Application
 
-### 5. Start the Application
+For development with automatic restarts using Nodemon:
+
+```bash
+npm run dev
+```
 
 For normal execution:
 
@@ -352,58 +202,197 @@ For normal execution:
 npm start
 ```
 
-For development with automatic server restarts:
-
-```bash
-npm run dev
-```
-
-### 6. Access the API
-
-Once the server starts successfully, access the API using:
+At startup, the application validates the required environment variables, connects to MongoDB and then starts the Express server. By default, the local API is available at:
 
 ```text
 http://localhost:3007
 ```
 
-The API can then be tested using Postman.
+### 6. Environment Validation
 
+The application checks that `MONGODB_URI` and `JWT_SECRET` are set before attempting to start. If a required variable is missing, startup stops and the missing variable is identified in the terminal output.
+
+### 7. Run the InkWell Frontend (Optional)
+
+The frontend is maintained separately in the `client` directory. Open a second terminal and run:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the local address shown by Vite. It is usually:
+
+```text
+http://localhost:5173/
+```
+
+## API Deployment
+
+The API is deployed on Render:
+
+[https://week9-blog-api-xx0n.onrender.com/](https://week9-blog-api-xx0n.onrender.com/)
+
+## API Base URLs
+
+**Local development**
+
+- API: `http://localhost:3007`
+- Authentication: `http://localhost:3007/auth`
+- Articles: `http://localhost:3007/api/articles`
+
+**Deployed API**
+
+- API: `https://week9-blog-api-xx0n.onrender.com/`
+- Authentication: `https://week9-blog-api-xx0n.onrender.com/auth`
+- Articles: `https://week9-blog-api-xx0n.onrender.com/api/articles`
+
+## Authentication API Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/signup` | Register a new user |
+| POST | `/auth/login` | Log in an existing user and receive a JWT |
+
+After a successful login, include the returned JWT as a Bearer token when calling protected article endpoints.
+
+Example authorization header:
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+## Article API Endpoints
+
+All article routes require a valid JWT Bearer token.
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/articles` | Retrieve articles (supports pagination) |
+| POST | `/api/articles` | Create a new article |
+| GET | `/api/articles/search` | Search for articles |
+| GET | `/api/articles/:id` | Retrieve one article by ID |
+| PUT | `/api/articles/:id` | Fully update an article |
+| PATCH | `/api/articles/:id` | Partially update an article |
+| DELETE | `/api/articles/:id` | Delete an article |
+
+## Role-Based Access Control (RBAC)
+
+The API supports three user roles:
+
+### Author
+
+- Create articles.
+- View and search articles.
+- Update their own articles.
+- Delete their own articles.
+- Cannot update or delete articles belonging to other authors.
+
+### Editor
+
+- Create articles.
+- View and search articles.
+- Update articles belonging to any author.
+- Delete articles belonging to any author.
+
+### Admin
+
+- Create articles.
+- View and search articles.
+- Update articles belonging to any author.
+- Delete articles belonging to any author.
+
+### Security Implementation
+
+- JWT authentication verifies user identity.
+- User roles are retrieved from the database.
+- Authorization middleware checks permissions.
+- Article ownership checks prevent authors from modifying or deleting another author's articles.
+- Public registration assigns the Author role to new users by default.
+
+### RBAC Testing Results
+
+| Test | Expected Result | Result |
+|---|---|---|
+| Author updates own article | 200 OK | Passed |
+| Author deletes own article | 200 OK | Passed |
+| Author updates another author's article | 403 Forbidden | Passed |
+| Author deletes another author's article | 403 Forbidden | Passed |
+| Editor updates another author's article | 200 OK | Passed |
+| Admin updates another author's article | 200 OK | Passed |
+
+## API Testing with Postman
+
+The API can be tested locally or against the deployed Render URL using Postman.
+
+### Recommended Testing Procedure
+
+1. Register a user using `POST /auth/signup`.
+2. Log in using `POST /auth/login`.
+3. Copy the JWT returned by the login endpoint.
+4. Select **Bearer Token** in Postman's Authorization tab and paste the token.
+5. Create an article using `POST /api/articles`.
+6. Retrieve articles using `GET /api/articles`.
+7. Test a full update using `PUT /api/articles/:id`.
+8. Test a partial update using `PATCH /api/articles/:id`.
+9. Delete a test article using `DELETE /api/articles/:id`.
+10. Verify that an author cannot update or delete another author's article.
+
+### HTTP Status Codes Observed During Testing
+
+| HTTP Status | Meaning | Testing Outcome |
+|---|---|---|
+| 200 OK | Request completed successfully | Passed |
+| 201 Created | Resource created successfully | Passed |
+| 401 Unauthorized | Missing, invalid or expired authentication token | Verified |
+| 403 Forbidden | User does not have permission to perform the operation | Passed |
+| 404 Not Found | Requested article does not exist | Verified |
 
 ## API Testing Screenshots
+
+The following screenshots document selected Postman tests.
+
 ### 1. User Login
 
-![User Login](screenshots/User%20login.PNG)
+![User Login](./screenshots/User%20login.png)
+
 ### 2. Article Creation
 
-![Article Creation](screenshots/created%20article.png)
+![Article Creation](./screenshots/created%20article.png)
+
 ### 3. Article Retrieval
 
-![Article Retrieval](screenshots/article%20retrieval.png)
+![Article Retrieval](./screenshots/article%20retrieval.png)
+
 ### 4. Article Update (PUT)
 
-![Article Update](screenshots/update%20article.png)
+![Article Update](./screenshots/update%20article.png)
 
 ### 5. PATCH Request – Partial Article Update
 
-![PATCH Test](screenshots/patch%20test.png)
+![PATCH Test](./screenshots/patch%20test.png)
+
 ### 6. Verification of Partial Article Update
 
-![Partial Article Update Verification](screenshots/partial%20article%20update%20check.png)
+![Partial Article Update Verification](./screenshots/partial%20article%20update%20check.png)
+
 ### 7. Unauthorized PATCH Attempt
 
-![Unauthorized PATCH Attempt](screenshots/patch%20attempt%20by%20author%201%20for%20author%202%20article.png)
+![Unauthorized PATCH Attempt](./screenshots/patch%20attempt%20by%20author%201%20for%20author%202%20article.png)
 
 ### 8. Delete Other User's Article
 
-This test verifies that an author cannot delete an article belonging to another author, demonstrating that ownership-based access control is working correctly.
+This test demonstrates that an author cannot delete an article belonging to another author.
 
-![Delete Other User's Article](screenshots/Delete%20other%20users%20article%20.png)
+![Delete Other User's Article](./screenshots/Delete%20other%20users%20article%20.png)
 
 ## Frontend – InkWell
 
-InkWell is a responsive blog application frontend developed using Vanilla HTML, CSS, and JavaScript with Vite. It provides users with an interactive interface for accessing and managing blog articles through the Blog API.
+InkWell is a responsive blog application frontend developed using Vanilla HTML, CSS and JavaScript with Vite. It provides an interface for users to access and manage blog articles through the Blog API.
 
-### Technologies Used
+### Frontend Technologies
+
 - HTML5
 - CSS3
 - Vanilla JavaScript (ES6+)
@@ -412,9 +401,10 @@ InkWell is a responsive blog application frontend developed using Vanilla HTML, 
 - JWT authentication
 
 ### Frontend Features
+
 - User registration and login.
-- Secure authentication using JWT tokens.
-- Browse and explore published articles.
+- Authentication using JWT tokens.
+- Browse and explore articles.
 - View individual articles.
 - Create and publish articles.
 - Edit and update existing articles.
@@ -422,41 +412,32 @@ InkWell is a responsive blog application frontend developed using Vanilla HTML, 
 - Search for articles.
 - View personal articles through the My Articles dashboard.
 - Pagination for browsing articles.
-- Responsive and user-friendly interface.
+- Responsive user interface.
 
 ### Running the Frontend Locally
 
-1. Navigate to the client directory:
+1. Open a new terminal.
+2. Navigate to the client directory:
 
    ```bash
    cd client
    ```
 
-2. Install dependencies:
+3. Install frontend dependencies:
 
    ```bash
    npm install
    ```
 
-3. Start the Vite development server:
+4. Start the Vite development server:
 
    ```bash
    npm run dev
    ```
 
-4. Open the local URL displayed in the terminal, usually:
+5. Open the local URL displayed in the terminal, usually `http://localhost:5173/`.
 
-   ```text
-   http://localhost:5173/
-   ```
-
-### Frontend Application
-
-The frontend communicates with the deployed Blog API to perform authentication and article management operations.
-
-### InkWell Homepage Screenshots
-
-The following screenshots demonstrate the InkWell frontend interface.
+The frontend communicates with the Blog API to perform authentication and article-management operations.
 
 ### InkWell Homepage Screenshots
 
@@ -470,3 +451,13 @@ The following screenshots demonstrate the InkWell frontend interface.
 
 ![InkWell Homepage 2](./screenshots/InkWell%20Homepage%202.png.png)
 
+## Future Improvements
+
+- Add automated unit and integration tests.
+- Document the API using Swagger or OpenAPI.
+- Add rate limiting and further security controls.
+- Extend article search and filtering capabilities.
+
+## Author
+
+Backend API Development Project

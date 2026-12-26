@@ -12,5 +12,4 @@ router.post('/signup', signup);
 
 // Login an existing user
 router.post('/login', login);
-
 module.exports = router;
