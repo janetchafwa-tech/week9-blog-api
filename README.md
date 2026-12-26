@@ -355,8 +355,12 @@ The following screenshots document selected Postman tests.
 
 ### 1. User Login
 
+<<<<<<< HEAD
 ![User Login](./screenshots/User%20login.png)
 
+=======
+![User Login – Postman API Test](./screenshots/User%20login.png)
+>>>>>>> 7887658f22a03d58a56fef3d0c477059a7a42e04
 ### 2. Article Creation
 
 ![Article Creation](./screenshots/created%20article.png)
